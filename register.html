@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card panel">
+  <h1 class="h3">Student registration</h1>
+  <form method="post" class="d-grid gap-1">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% set s = none %}{% include '_fields.html' %}
+    <button class="btn btn-primary">Create account</button>
+  </form>
+  <p class="mt-3 mb-0"><a href="{{ url_for('login') }}">Back to login</a></p>
+</div>
+{% endblock %}

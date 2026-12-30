@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="h3">Feedback reports</h1>
+<form class="row g-2 mb-3">
+  <div class="col-md-4"><input class="form-control" name="q" value="{{ request.args.q }}" placeholder="Search student, form, category or text" aria-label="Search"></div>
+  <div class="col-md-3"><select class="form-select" name="teacher" aria-label="Teacher"><option value="">All teachers</option>
+    {% for t in teachers %}<option value="{{ t.id }}" {{ 'selected' if request.args.teacher == t.id|string }}>{{ t.name }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><select class="form-select" name="kind" aria-label="Type"><option value="">All types</option>
+    {% for k in kinds %}<option {{ 'selected' if request.args.kind == k }}>{{ k }}</option>{% endfor %}</select></div>
+  <div class="col-md-3"><button class="btn btn-primary">Filter</button>
+    <a class="btn btn-outline-primary" href="{{ url_for('export', **request.args.to_dict()) }}">Export CSV</a></div>
+</form>
+<div class="card p-3 mb-3">
+  <h2 class="h5">Overall average: {{ average }}/5</h2>
+  {% for category, value in summary.items() %}
+  <div>{{ category }}: {{ value }}/5<div class="progress mb-2"><div class="progress-bar" style="width: {{ value * 20 }}%"></div></div></div>
+  {% endfor %}
+</div>
+<div class="card table-responsive"><table class="table mb-0">
+  <tr>{% for h in ['Date','Form','Student','Category','Rating','Comment','Suggestion'] %}<th>{{ h }}</th>{% endfor %}</tr>
+  {% for r in rows %}<tr><td>{{ r.date[:10] }}</td><td>{{ r.form }}</td><td>{{ r.student }}</td><td>{{ r.category }}</td><td>{{ r.rating }}</td><td>{{ r.comment }}</td><td>{{ r.suggestion }}</td></tr>
+  {% else %}<tr><td colspan="7">No feedback matches these filters.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

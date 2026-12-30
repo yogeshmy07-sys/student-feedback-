@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="h3">Admin dashboard</h1>
+<div class="row g-3 mb-3" id="dashboard" data-url="{{ url_for('stats') }}">
+  {% for key, label in [('students','Total students'), ('teachers','Total teachers'), ('feedback','Feedback submitted'), ('average','Average rating')] %}
+  <div class="col-6 col-xl-3"><div class="card stat lift"><span>{{ label }}</span><strong id="{{ key }}">0</strong></div></div>
+  {% endfor %}
+</div>
+<div class="row g-3">
+  {% for key, label in [('teacher','Teacher performance'), ('department','Department-wise feedback'), ('monthly','Monthly feedback')] %}
+  <div class="col-lg-4"><div class="card p-3"><h2 class="h6">{{ label }}</h2><div class="chart"><canvas id="{{ key }}Chart"></canvas></div></div></div>
+  {% endfor %}
+</div>
+<h2 class="h5 mt-4">Recent feedback</h2>
+<div class="card table-responsive"><table class="table mb-0">
+  <tr><th>Date</th><th>Form</th><th>Student</th><th>Rating</th></tr>
+  {% for r in recent %}<tr><td>{{ r.created_at[:10] }}</td><td>{{ r.title }}</td><td>{{ r.name }}</td><td>{{ r.rating }}/5</td></tr>
+  {% else %}<tr><td colspan="4">No feedback yet.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

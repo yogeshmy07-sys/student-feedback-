@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="h3">Edit profile</h1>
+<div class="card p-4 narrow">
+  <form method="post" class="d-grid gap-1">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% include '_fields.html' %}
+    <button class="btn btn-primary">Save profile</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+<form class="d-flex gap-2 mb-3 narrow">
+  <input class="form-control" name="q" value="{{ search }}" placeholder="Search" aria-label="Search">
+  <button class="btn btn-outline-primary">Search</button>
+</form>
+{% for sec in sections %}
+<section class="mb-4">
+  <h2 class="h5">{{ sec.title }}</h2>
+  <form method="post" action="{{ request.path }}" class="card p-3 mb-2">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="table" value="{{ sec.table }}">
+    <input type="hidden" name="id" value="{{ sec.edit.id if sec.edit }}">
+    <div class="row g-2">
+      {% for col, label, type, sql in sec.fields %}
+      <div class="col-md-4"><label class="form-label w-100">{{ label }}
+        {% if type == 'select' %}
+        <select class="form-select" name="{{ col }}">
+          {% if col in ['teacher_id', 'course_id'] %}<option value="">None</option>{% endif %}
+          {% for key, text in sec.options[col].items() %}<option value="{{ key }}" {{ 'selected' if sec.edit and sec.edit[col]|string == key|string }}>{{ text }}</option>{% endfor %}
+        </select>
+        {% else %}
+        <input class="form-control" type="{{ type }}" name="{{ col }}" value="{{ sec.edit[col] if sec.edit and type != 'password' }}"
+               {{ 'required' if not (type == 'password' and sec.edit) }}>
+        {% endif %}</label></div>
+      {% endfor %}
+    </div>
+    <div><button class="btn btn-primary">{{ 'Save changes' if sec.edit else 'Add' }}</button>
+      {% if sec.edit %}<a class="btn btn-link" href="{{ request.path }}">Cancel</a>{% endif %}</div>
+  </form>
+  <div class="card table-responsive"><table class="table mb-0 align-middle">
+    <tr>{% for col, label, type, sql in sec.fields if type != 'password' %}<th>{{ label }}</th>{% endfor %}<th>Actions</th></tr>
+    {% for row in sec.rows %}
+    <tr>
+      {% for col, label, type, sql in sec.fields if type != 'password' %}<td>{{ sec.options[col].get(row[col], 'None') if sql else row[col] }}</td>{% endfor %}
+      <td class="text-nowrap">
+        <a class="btn btn-sm btn-outline-primary" href="?table={{ sec.table }}&edit={{ row.id }}">Edit</a>
+        {% if sec.table == 'teachers' %}<a class="btn btn-sm btn-outline-secondary" href="{{ url_for('reports', teacher=row.id) }}">Feedback</a>{% endif %}
+        {% if sec.table == 'students' %}<a class="btn btn-sm btn-outline-secondary" href="{{ url_for('reports', q=row.name) }}">Feedback</a>{% endif %}
+        <form method="post" action="{{ request.path }}" class="d-inline" data-confirm="Delete this record? Related feedback may also be deleted.">
+          <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="table" value="{{ sec.table }}">
+          <input type="hidden" name="id" value="{{ row.id }}"><button class="btn btn-sm btn-outline-danger" name="action" value="delete">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}<tr><td colspan="7">No records found.</td></tr>
+    {% endfor %}
+  </table></div>
+</section>
+{% endfor %}

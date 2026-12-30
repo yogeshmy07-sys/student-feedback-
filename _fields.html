@@ -1,0 +1,8 @@
+<label class="form-label">Name<input class="form-control" name="name" value="{{ s.name if s }}" required></label>
+<label class="form-label">Email<input class="form-control" name="email" type="email" value="{{ s.email if s }}" required></label>
+<label class="form-label">{{ 'New password (optional)' if s else 'Password (8+ characters)' }}<input class="form-control" name="password" type="password" minlength="8" {{ '' if s else 'required' }}></label>
+<label class="form-label">Roll number<input class="form-control" name="roll_no" value="{{ s.roll_no if s }}" required></label>
+<label class="form-label">Department<select class="form-select" name="department_id" required>
+  {% for d in departments %}<option value="{{ d.id }}" {{ 'selected' if s and s.department_id == d.id }}>{{ d.name }}</option>{% endfor %}
+</select></label>
+<label class="form-label">Semester<input class="form-control" name="semester" type="number" min="1" max="8" value="{{ s.semester if s }}" required></label>

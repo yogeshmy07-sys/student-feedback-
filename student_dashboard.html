@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="h3">Welcome, {{ s.name }}</h1>
+<p>{{ s.department }}, semester {{ s.semester }}</p>
+{% set done = forms|selectattr('response_id')|list %}
+<div class="row g-3 mb-4">
+  {% for label, n in [('Available forms', forms|length), ('Completed', done|length), ('Pending', forms|length - done|length)] %}
+  <div class="col-sm-4"><div class="card stat"><span>{{ label }}</span><strong>{{ n }}</strong></div></div>
+  {% endfor %}
+</div>
+<div class="row g-3">
+  {% for f in forms %}
+  <div class="col-md-6"><div class="card p-3 h-100 lift">
+    <h2 class="h5">{{ f.title }}</h2>
+    <p class="text-capitalize">{{ f.kind }} feedback</p>
+    {% if f.response_id %}<span class="badge text-bg-success align-self-start">Submitted {{ f.created_at[:10] }}</span>
+    {% else %}<a class="btn btn-primary align-self-start" href="{{ url_for('feedback', fid=f.id) }}">Give feedback</a>{% endif %}
+  </div></div>
+  {% else %}<p>No forms are open right now.</p>
+  {% endfor %}
+</div>
+<a class="d-inline-block mt-3" href="{{ url_for('history') }}">View submission history</a>
+{% endblock %}

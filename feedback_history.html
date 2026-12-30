@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="h3">Submission history</h1>
+<div class="card table-responsive"><table class="table mb-0">
+  <tr><th>Date</th><th>Form</th><th>Category</th><th>Rating</th><th>Comment</th><th>Suggestion</th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r.created_at[:10] }}</td><td>{{ r.title }}{% if r.anonymous %} (anonymous){% endif %}</td><td>{{ r.category }}</td>
+      <td>{{ r.rating }}/5</td><td>{{ r.comment }}</td><td>{{ r.suggestion }}</td></tr>
+  {% else %}<tr><td colspan="6">You have not submitted any feedback yet.</td></tr>
+  {% endfor %}
+</table></div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="h3">{{ form.title }}</h1>
+<form method="post" class="narrow">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  {% for x in questions %}
+  <fieldset class="card p-3 mb-3">
+    <legend class="h5">{{ x.category }}</legend>
+    <div class="stars">
+      {% for n in range(5, 0, -1) %}
+      <input type="radio" id="r{{ x.id }}_{{ n }}" name="rating_{{ x.id }}" value="{{ n }}" required
+             {{ 'checked' if request.form.get('rating_' ~ x.id) == n|string }}>
+      <label for="r{{ x.id }}_{{ n }}" title="{{ n }} of 5"><i class="fa-solid fa-star"></i><span class="visually-hidden">{{ n }} stars</span></label>
+      {% endfor %}
+    </div>
+    <textarea class="form-control mb-2" name="comment_{{ x.id }}" maxlength="1000" placeholder="Comments" aria-label="Comments">{{ request.form.get('comment_' ~ x.id, '') }}</textarea>
+    <textarea class="form-control" name="suggestion_{{ x.id }}" maxlength="1000" placeholder="Suggestions" aria-label="Suggestions">{{ request.form.get('suggestion_' ~ x.id, '') }}</textarea>
+  </fieldset>
+  {% endfor %}
+  <label class="form-check mb-3"><input class="form-check-input" type="checkbox" name="anonymous"> Submit anonymously (your name is hidden from the admin's feedback views)</label>
+  <button class="btn btn-primary">Submit feedback</button>
+</form>
+{% endblock %}
